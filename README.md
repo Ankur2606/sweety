@@ -4,6 +4,10 @@ Sweety is a small web app for people with diabetes. You record up to four blood 
 
 Stack: Node.js and Express API, PostgreSQL, React (Vite) frontend.
 
+Live demo: https://sweety-glucose-tracker.netlify.app (log in with `demo@sweety.app` and `demo12345`, or sign up). The demo runs on Netlify with a hosted PostgreSQL database.
+
+Screenshots of the main flows are in `screenshots/` (local run) and `screenshots/live/` (the hosted app).
+
 ## What it does
 
 * Sign up and log in. Passwords are hashed with bcrypt (the `bcryptjs` package, same algorithm, no native build step). Each user only sees their own readings.

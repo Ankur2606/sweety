@@ -7,7 +7,9 @@ export async function migrate() {
   await query(schemaSql);
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// import.meta.url is undefined when the function bundler turns this file into CommonJS.
+const isMain = Boolean(import.meta.url) && process.argv[1] === fileURLToPath(import.meta.url);
+if (isMain) {
   migrate()
     .then(() => console.log("Database schema is ready."))
     .catch((err) => {

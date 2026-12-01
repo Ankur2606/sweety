@@ -3,7 +3,7 @@ import serverless from "serverless-http";
 import { createApp } from "../../server/src/app.js";
 import { migrate } from "../../server/src/migrate.js";
 
-const handler = serverless(createApp(), { basePath: "/.netlify/functions/api" });
+const expressHandler = serverless(createApp(), { basePath: "/.netlify/functions/api" });
 let ready;
 
 export const handler = async (event, context) => {
@@ -13,5 +13,5 @@ export const handler = async (event, context) => {
     throw err;
   });
   await ready;
-  return handler(event, context);
+  return expressHandler(event, context);
 };

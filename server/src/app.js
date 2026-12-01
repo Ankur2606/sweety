@@ -21,6 +21,17 @@ const readingRow = (r) => ({
 export function createApp() {
   const app = express();
   app.use(cors());
+  // serverless-http hands the body over as a raw Buffer, so parse that case here.
+  app.use((req, res, next) => {
+    if (Buffer.isBuffer(req.body)) {
+      try {
+        req.body = req.body.length ? JSON.parse(req.body.toString("utf8")) : {};
+      } catch {
+        return res.status(400).json({ error: "The request body is not valid JSON." });
+      }
+    }
+    next();
+  });
   app.use(express.json());
 
   app.get("/api/health", (_req, res) => res.json({ ok: true }));
