@@ -1,3 +1,5 @@
+// Database schema. Safe to run more than once.
+export const schemaSql = `
 CREATE TABLE IF NOT EXISTS users (
   id SERIAL PRIMARY KEY,
   name TEXT NOT NULL,
@@ -17,3 +19,4 @@ CREATE TABLE IF NOT EXISTS readings (
 );
 
 CREATE INDEX IF NOT EXISTS readings_user_date_idx ON readings (user_id, reading_date);
+`;

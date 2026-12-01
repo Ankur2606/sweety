@@ -1,11 +1,10 @@
 import "dotenv/config";
-import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { query, closePool } from "./db.js";
+import { schemaSql } from "./schema.js";
 
 export async function migrate() {
-  const sql = readFileSync(fileURLToPath(new URL("./schema.sql", import.meta.url)), "utf8");
-  await query(sql);
+  await query(schemaSql);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

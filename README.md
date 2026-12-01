@@ -110,7 +110,7 @@ Slots are `morning_fasting`, `after_breakfast`, `after_lunch`, `after_dinner`. A
 ## Project layout
 
 ```
-server/   Express API, schema.sql, seed script, tests
+server/   Express API, schema, seed script, tests
 client/   React app (Vite), tests
 netlify/  Serverless entry point used for the Netlify deployment
 ```

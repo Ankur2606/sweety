@@ -6,7 +6,6 @@
 
 [functions]
   node_bundler = "esbuild"
-  included_files = ["server/src/schema.sql"]
 
 [[redirects]]
   from = "/api/*"
