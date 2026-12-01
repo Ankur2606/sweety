@@ -1,0 +1,19 @@
+[build]
+  base = "."
+  command = "npm --prefix client install && npm --prefix client run build && npm --prefix server install --omit=dev"
+  publish = "client/dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["server/src/schema.sql"]
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
